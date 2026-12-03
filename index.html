@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0B1533">
+  <meta name="description" content="PIS Connect — Your Campus, Connected. Campus information, facility complaints and a student marketplace for Politeknik Ibrahim Sultan (frontend prototype).">
+  <title>PIS Connect — Your Campus, Connected.</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/branding/icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/variables.css">
+  <link rel="stylesheet" href="./css/reset.css">
+  <link rel="stylesheet" href="./css/typography.css">
+  <link rel="stylesheet" href="./css/main.css">
+  <link rel="stylesheet" href="./css/components.css">
+  <link rel="stylesheet" href="./css/layouts.css">
+  <link rel="stylesheet" href="./css/animations.css">
+  <link rel="stylesheet" href="./css/responsive.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="app" aria-live="polite">
+    <div class="splash" id="splash">
+      <svg class="logo-mark splash-mark" width="96" height="96" viewBox="0 0 64 64" aria-hidden="true">
+        <path d="M53.91 30.08A22 22 0 1 1 44.62 13.98" fill="none" stroke="#8B93FF" stroke-width="3.5" stroke-linecap="round" opacity=".7"/>
+        <g class="orbit"><circle cx="32" cy="10" r="5.5" fill="#0EA5E9"/><circle cx="51.05" cy="43" r="5.5" fill="#F97316"/><circle cx="12.95" cy="43" r="5.5" fill="#10B981"/></g>
+        <circle cx="32" cy="32" r="7.5" fill="#4F46E5"/><circle cx="32" cy="32" r="2.6" fill="#fff"/>
+      </svg>
+      <div class="splash-name">PIS Connect</div>
+      <div class="splash-tag">Your Campus, Connected.</div>
+    </div>
+  </div>
+  <div id="toasts" class="toasts" role="status" aria-live="polite"></div>
+  <div id="modal-root"></div>
+  <div id="tooltip" class="tooltip" hidden></div>
+  <noscript>PIS Connect needs JavaScript enabled.</noscript>
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
