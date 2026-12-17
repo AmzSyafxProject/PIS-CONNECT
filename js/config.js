@@ -1,6 +1,6 @@
 // Application-wide configuration. Keep paths relative so GitHub Pages sub-path deployment works.
 export const APP = { name: 'PIS Connect', tagline: 'Your Campus, Connected.', institution: 'Politeknik Ibrahim Sultan (PIS)', version: '1.1.0' };
-export const DB = { name: 'pis-connect', version: 1, schema: 1 };
+export const DB = { name: 'pis-connect', version: 1, schema: 2 };
 export const LS = { lang: 'pis.lang', theme: 'pis.theme', session: 'pis.session', walk: 'pis.walk', lock: 'pis.lock', cartHint: 'pis.cartHint' };
 export const SESSION = { defaultTimeoutMin: 30, warnBeforeMs: 60 * 1000 };
 export const STORES = [

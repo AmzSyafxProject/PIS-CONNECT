@@ -60,6 +60,7 @@ IndexedDB holds records and images; LocalStorage holds session, language, theme.
 - Higher-contrast module colours, form borders, status labels and keyboard focus in both themes.
 - Product photos use full-image fitting (portrait, landscape or square); max 20 MB per file, up to 4 photos. Common raster formats supported, including AVIF/BMP and phone HEIC/HEIF/TIFF when the browser can decode them; SVG is unsupported. Photos are resized proportionally to a maximum 1600 px on the longest side, with transparency retained for compatible formats. Large GIFs are optimised as still photos.
 - Animated splash, route/card transitions and touch feedback respect reduced-motion preferences.
+- Notification messages are left-aligned; read/unread and delete actions use centered icons and dedicated mobile space. Demo examples use Amzar Syafiq (primary student), Nobita (lecturer) and Syah Kedah (other sample users), with a non-destructive upgrade for existing demo data.
 
 ## Tests
 Needs Python 3, Playwright and Chrome, with the app served on the port configured in `tests/e2e.py`.
