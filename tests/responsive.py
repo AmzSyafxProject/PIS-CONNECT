@@ -6,11 +6,11 @@ import os, struct, zlib
 from playwright.sync_api import sync_playwright
 
 BASE = os.getenv("BASE", "http://localhost:8765/index.html")
-WIDTHS = [320, 375, 390, 430, 768, 1024, 1440]
+WIDTHS = [320, 360, 375, 390, 430, 600, 767, 768, 1024, 1440]
 ROUTES = {
-    "student": ["home", "campus", "campus/calendar", "campus/timetable", "aduan/new", "market", "market/cart", "profile"],
-    "seller": ["dashboard", "products", "products/new", "orders", "store"],
-    "admin": ["overview", "users", "campus/announcements", "complaints", "products", "analytics", "settings"],
+    "student": ["home", "campus", "campus/calendar", "campus/timetable", "campus/announcements", "campus/events", "campus/exams", "campus/facilities", "campus/contacts", "campus/news", "aduan", "aduan/mine", "aduan/new", "market", "market/cart", "market/favourites", "market/orders", "notifications", "profile"],
+    "seller": ["dashboard", "products", "products/new", "orders", "promos", "reviews", "store", "notifications", "profile"],
+    "admin": ["overview", "users", "campus/news", "campus/announcements", "campus/events", "campus/timetable", "campus/exams", "campus/calendar", "campus/facilities", "campus/contacts", "complaints", "sellers", "products", "orders", "analytics", "moderation", "logs", "audit", "export", "settings", "notifications", "profile"],
 }
 
 def png(w, h):
@@ -40,7 +40,16 @@ def assert_fit(page, label):
       scroll: Math.max(document.documentElement.scrollWidth, document.body.scrollWidth),
       main: document.querySelector('#main')?.getBoundingClientRect().right || 0
     })""")
-    assert sizes["scroll"] <= sizes["viewport"] + 1, (label, sizes)
+    if sizes["scroll"] > sizes["viewport"] + 1:
+        offenders = page.evaluate("""() => [...document.querySelectorAll('#main *')].filter(el => {
+          const r = el.getBoundingClientRect();
+          if (!r.width || r.right <= document.documentElement.clientWidth + 1) return false;
+          for (let p=el.parentElement;p && p.id!=='main';p=p.parentElement) {
+            if (['auto','scroll','hidden','clip'].includes(getComputedStyle(p).overflowX)) return false;
+          }
+          return true;
+        }).slice(0,10).map(el => [el.tagName, String(el.className).slice(0,80), Math.round(el.getBoundingClientRect().right)])""")
+        raise AssertionError((label, sizes, offenders))
     assert sizes["main"] <= sizes["viewport"] + 1, (label, sizes)
     mobile = sizes["viewport"] < 768
     assert page.locator(".bottom-nav").is_visible() == mobile, label
@@ -75,19 +84,24 @@ with sync_playwright() as p:
         page.on("pageerror", lambda e: errors.append(str(e)))
         page.route("https://fonts.googleapis.com/**", lambda r: r.abort())
         boot(page, role)
-        for theme in ("light", "dark"):
-            page.evaluate("(theme) => {document.documentElement.dataset.theme = theme; localStorage.setItem('pis.theme', theme)}", theme)
-            assert_contrast(page)
-            for width in WIDTHS:
-                page.set_viewport_size({"width": width, "height": 844})
-                for route in routes:
-                    go(page, role + "/" + route)
-                    label = f"{role}/{route} {width}px {theme}"
-                    try:
-                        assert_fit(page, label)
-                        checks += 1
-                    except AssertionError as e:
-                        failures.append(str(e))
+        for lang in ("en", "ms"):
+            page.evaluate("""async (lang) => {
+              const {setLang} = await import('./js/i18n/index.js');
+              const {refresh} = await import('./js/state.js'); setLang(lang); await refresh();
+            }""", lang)
+            for theme in ("light", "dark"):
+                page.evaluate("(theme) => {document.documentElement.dataset.theme = theme; localStorage.setItem('pis.theme', theme)}", theme)
+                assert_contrast(page)
+                for width in WIDTHS:
+                    page.set_viewport_size({"width": width, "height": 844})
+                    for route in routes:
+                        go(page, role + "/" + route)
+                        label = f"{role}/{route} {width}px {theme} {lang}"
+                        try:
+                            assert_fit(page, label)
+                            checks += 1
+                        except AssertionError as e:
+                            failures.append(str(e))
         ctx.close()
 
     # Actual seller form: portrait, landscape and square uploads; preview and stored image ratios.
