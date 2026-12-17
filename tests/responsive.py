@@ -120,6 +120,10 @@ with sync_playwright() as p:
                             failures.append(str(e))
         ctx.close()
 
+    print(f"Layout and button alignment: {checks} passed, {len(failures)} failed", flush=True)
+    if failures:
+        print(failures, flush=True)
+
     # Actual seller form: portrait, landscape and square uploads; preview and stored image ratios.
     ctx = browser.new_context(viewport={"width": 390, "height": 844}, reduced_motion="reduce")
     page = ctx.new_page()
@@ -169,7 +173,9 @@ with sync_playwright() as p:
     page = ctx.new_page()
     page.on("pageerror", lambda e: errors.append(str(e)))
     boot(page, "student")
-    assert "Amzar Syafiq" in page.locator("#main").inner_text()
+    seed_name = page.evaluate("""async () => (await (await import('./js/services/database.service.js')).db.get('users','u-student')).name""")
+    assert seed_name == "Amzar Syafiq", (seed_name, page.locator("#main").text_content())
+    page.wait_for_function("document.querySelector('#main')?.textContent.includes('Amzar Syafiq')")
     # Simulate an existing v1.0 browser: only matching sample names should change.
     page.evaluate("""async () => {
       const {db} = await import('./js/services/database.service.js');
