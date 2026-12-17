@@ -55,6 +55,12 @@ tools/check-i18n.mjs  checks EN/BM key parity
 ## Data & storage
 IndexedDB holds records and images; LocalStorage holds session, language, theme. Data lives in one browser only. Use Admin → Export for a JSON backup and Import to restore.
 
+## Version 1.1 — responsive and visual polish
+- Adaptive phone, tablet and desktop grids, navigation, form controls, tables and safe-area spacing.
+- Higher-contrast module colours, form borders, status labels and keyboard focus in both themes.
+- Product photos use full-image fitting (portrait, landscape or square); max 20 MB per file, up to 4 photos. Common raster formats supported, including AVIF/BMP and phone HEIC/HEIF/TIFF when the browser can decode them; SVG is unsupported. Photos are resized proportionally to a maximum 1600 px on the longest side, with transparency retained for compatible formats. Large GIFs are optimised as still photos.
+- Animated splash, route/card transitions and touch feedback respect reduced-motion preferences.
+
 ## Tests
 Needs Python 3, Playwright and Chrome, with the app served on the port configured in `tests/e2e.py`.
 
@@ -63,11 +69,12 @@ python3 tests/smoke.py   # every route × 3 roles: no blank pages, overflow or J
 python3 tests/e2e.py     # 47 end-to-end checks
 python3 tests/extra.py   # 25 edge-case checks
 node tools/check-i18n.mjs
+python3 tests/responsive.py  # responsive, contrast and product-photo regression checks (Playwright Chromium)
 ```
 
-Last run in the build sandbox: e2e 47/47, extra 25/25, smoke clean (no page errors), i18n check 0 problems. The only console error seen was the Google Fonts request being blocked by the sandbox network.
+Original v1.0 run in the build sandbox: e2e 47/47, extra 25/25, smoke clean (no page errors), i18n check 0 problems. The only console error seen was the Google Fonts request being blocked by the sandbox network.
 
-Not covered by automation: idle-timeout warning, real-device/touch testing, screen-reader testing, browsers other than Chrome, and a full visual review of dark theme.
+The v1.1 responsive suite is separate from the original results. Install its browser with `python -m playwright install chromium` or set `CHROME_PATH` to a compatible Chrome executable. Not covered by the original automation: idle-timeout warning, real-device/touch testing, screen-reader testing, browsers other than Chrome, and a full visual review of dark theme.
 
 ## Known limitations
 - **Demo-only security.** Passwords are salted SHA-256 hashes in the browser; roles are enforced client-side. This is not production-grade and must not hold real credentials.

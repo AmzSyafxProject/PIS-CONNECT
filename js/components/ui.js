@@ -24,7 +24,7 @@ export const demoTag = (rec) => rec?.demo ? html`<span class="demo-tag" title=${
 
 // Product visual: uploaded image if present, otherwise a coloured emoji tile.
 export const productVisual = (p) => p.imageIds?.[0]
-  ? html`<div class="pimg"><img data-img=${p.imageIds[0]} alt=${p.name} loading="lazy"></div>`
+  ? html`<div class="pimg"><img data-img=${p.imageIds[0]} alt=${p.name} loading="lazy" decoding="async"></div>`
   : html`<div class="pimg" style=${`background:${p.color || 'var(--market-soft)'}`}><span aria-hidden="true">${p.emoji || CAT_EMOJI[p.category] || '📦'}</span></div>`;
 
 // Form fields ---------------------------------------------------------
@@ -41,7 +41,7 @@ export function field({ name, label, type = 'text', value = '', required = false
 export const toggle = (name, label, checked = false, sub = '', attrs = '') => html`<div class="row between" style="padding:10px 0"><div><div class="strong">${label}</div>${sub ? html`<div class="muted small">${sub}</div>` : ''}</div><label class="switch"><input type="checkbox" name=${name} ${checked ? raw('checked') : ''} ${raw(attrs)} aria-label=${label}><span></span></label></div>`;
 export const table = (cols, rows, { empty } = {}) => rows.length === 0 ? (empty || emptyState({})) : html`<div class="tbl-wrap"><table class="tbl stack"><thead><tr>${cols.map((c) => html`<th>${c.label}</th>`)}</tr></thead><tbody>${rows.map((r) => html`<tr>${cols.map((c, i) => html`<td data-label=${c.label} class=${i === 0 ? 'first' : ''}>${c.render(r)}</td>`)}</tr>`)}</tbody></table></div>`;
 export const kv = (pairs) => html`<dl class="kv">${pairs.filter(Boolean).map(([k, v]) => html`<dt>${k}</dt><dd>${v}</dd>`)}</dl>`;
-export const imgUpload = (name, { multiple = false, label } = {}) => html`<div class="upload"><input type="file" name=${name} accept="image/jpeg,image/png,image/webp,image/gif" ${multiple ? raw('multiple') : ''} data-change="previewFiles" aria-label=${label || t('upload.choose')}><div>${icon('upload', 'lg')}<div class="strong">${label || t('upload.choose')}</div><div class="hint">${t('upload.hint')}</div></div></div><div class="preview-row" data-preview=${name}></div>`;
+export const imgUpload = (name, { multiple = false, label, maxFiles } = {}) => html`<div class="upload"><input type="file" name=${name} accept="image/jpeg,image/png,image/webp,image/gif,image/avif,image/bmp,image/heic,image/heif,image/tiff,.jpg,.jpeg,.png,.webp,.gif,.avif,.bmp,.heic,.heif,.tif,.tiff" ${multiple ? raw('multiple') : ''} data-change="previewFiles" ${maxFiles ? raw(`data-max-files="${Number(maxFiles)}"`) : ''} aria-label=${label || t('upload.choose')}><div>${icon('upload', 'lg')}<div class="strong">${label || t('upload.choose')}</div><div class="hint">${t('upload.hint')}</div></div></div><div class="preview-row" data-preview=${name}></div>`;
 
 export function animateNumbers(root = document) {
   const els = root.querySelectorAll('[data-count]');

@@ -68,7 +68,7 @@ async function productForm(user, id) {
       <div class="grid-2">${field({ name: 'price', label: t('f.price'), type: 'number', value: p?.price ?? '', required: true, attrs: 'min="0.1" step="0.01" max="9999"' })}${field({ name: 'stock', label: t('f.stock'), type: 'number', value: p?.stock ?? '', required: true, attrs: 'min="0" step="1" max="99999"' })}</div>
       ${field({ name: 'category', label: t('f.category'), type: 'select', value: p?.category || 'food', options: PRODUCT_CATS.map((c) => ({ value: c, label: `${CAT_EMOJI[c]} ${t('pcat.' + c)}` })) })}
       ${p?.imageIds?.length ? html`<div class="field"><span class="label">${t('seller.currentImages')}</span><div class="preview-row">${p.imageIds.map((i) => html`<label class="thumb-check"><img data-img=${i} alt=""><input type="checkbox" name="keepImages[]" value=${i} checked> ${t('seller.keep')}</label>`)}</div></div>` : ''}
-      <div class="field"><span class="label">${t('seller.images')}</span>${imgUpload('images', { multiple: true, label: t('seller.addImages') })}</div>
+      <div class="field"><span class="label">${t('seller.images')}</span>${imgUpload('images', { multiple: true, maxFiles: 4, label: t('seller.addImages') })}</div>
       ${toggle('available', t('seller.available'), p ? p.available : true)}
       <div class="row" style="justify-content:flex-end"><a class="btn btn-ghost" href=${href('seller', 'products')}>${t('common.cancel')}</a><button class="btn btn-market" type="submit">${p ? t('common.save') : t('seller.submitReview')}</button></div></form>`;
 }
@@ -129,7 +129,7 @@ async function store({ user }) {
     ${field({ name: 'category', label: t('f.category'), type: 'select', value: st.category || 'others', options: PRODUCT_CATS.map((c) => ({ value: c, label: t('pcat.' + c) })) })}${field({ name: 'pickup', label: t('seller.pickup'), value: st.pickup || '', attrs: 'maxlength="80"' })}${field({ name: 'contact', label: t('f.phone'), value: st.contact || '', attrs: 'maxlength="20"' })}
     <div class="field"><span class="label">${t('profile.storeLogo')}</span>${imgUpload('logo', { label: t('profile.storeLogo') })}</div>${toggle('open', t('seller.storeOpen'), st.open !== false, t('seller.storeOpenHint'))}
     <div class="row" style="justify-content:flex-end"><button class="btn btn-market" type="submit">${t('common.save')}</button></div></form>
-    <aside class="card card-pad"><div class="row" style="gap:14px"><span class="avatar lg" style="background:var(--market);color:#fff">${st.logoId ? html`<img data-img=${st.logoId} alt="">` : icon('store', 'xl')}</span><div><b>${st.name}</b><div style="margin-top:4px"><span class="badge ${user.verification === 'verified' ? 'ok' : user.verification === 'rejected' ? 'danger' : 'warn'}">${t('ver.' + (user.verification || 'pending'))}</span></div></div></div><hr class="divider"><a class="btn btn-ghost btn-block" href=${href('student', 'market', 'seller', user.id)}>${icon('eye', 'sm')} ${t('seller.viewPublic')}</a></aside></div>`;
+    <aside class="card card-pad"><div class="row" style="gap:14px"><span class="avatar lg" style="background:var(--market-solid);color:#fff">${st.logoId ? html`<img data-img=${st.logoId} alt="">` : icon('store', 'xl')}</span><div><b>${st.name}</b><div style="margin-top:4px"><span class="badge ${user.verification === 'verified' ? 'ok' : user.verification === 'rejected' ? 'danger' : 'warn'}">${t('ver.' + (user.verification || 'pending'))}</span></div></div></div><hr class="divider"><a class="btn btn-ghost btn-block" href=${href('student', 'market', 'seller', user.id)}>${icon('eye', 'sm')} ${t('seller.viewPublic')}</a></aside></div>`;
 }
 
 act({
@@ -153,7 +153,8 @@ onForm({
   productSave: async (f) => {
     const d = formData(f);
     if (!showErrors(f, validate(d, { name: ['required', ['min', 2], ['max', 80]], desc: ['required', ['min', 10]], price: ['required', 'number', ['gte', 0.1]], stock: ['required', 'int', ['gte', 0]], category: ['required'] }))) return;
-    const keep = [].concat(d['keepImages[]'] || []); const files = [...(f.elements.images?.files || [])].slice(0, 4);
+    const keep = [].concat(d['keepImages[]'] || []); const files = [...(f.elements.images?.files || [])];
+    if (keep.length + files.length > 4) { toast(t('v.imgCount', { n: 4 }), 'error'); return; }
     const p = await M.saveProduct(state.user, { ...d, available: d.available, keepImages: keep }, files, f.dataset.id || null);
     toast(f.dataset.id ? t('seller.productSaved') : t('seller.productSubmitted'), 'success'); go('seller/products'); void p;
   },

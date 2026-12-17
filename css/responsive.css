@@ -24,7 +24,7 @@
   .bn-link.active { color: var(--primary); } .bn-link[data-m="campus"].active { color: var(--campus); } .bn-link[data-m="aduan"].active { color: var(--aduan); } .bn-link[data-m="market"].active { color: var(--market); }
   .bn-link.active .icon { transform: translateY(-2px); stroke-width: 2.4; } .bn-link .icon { transition: transform .2s var(--ease); }
   .bn-link .n { position: absolute; top: 8px; left: calc(50% + 6px); background: var(--danger); color: #fff; border-radius: 9px; font-size: .62rem; padding: 0 5px; min-width: 16px; text-align: center; }
-  .bento, .grid-2, .grid-3 { grid-template-columns: minmax(0, 1fr); } .bento > * { grid-column: span 12 !important; }
+  .bento, .grid-2, .grid-3 { grid-template-columns: minmax(0, 1fr); } .bento > * { grid-column: 1 / -1 !important; }
   .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .form-row { grid-template-columns: minmax(0, 1fr); }
   .tt-grid { grid-template-columns: minmax(0, 1fr); }
