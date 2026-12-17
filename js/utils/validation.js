@@ -47,7 +47,10 @@ export const formData = (form) => {
 };
 export function validateImage(file) {
   if (!file) return null;
-  if (!IMG.allowed.includes(file.type)) return t('v.imgType');
+  // Some mobile file pickers return no MIME type; the actual image is decoded before storage.
+  const type = String(file.type || '').toLowerCase();
+  if (!IMG.allowed.includes(type) && !((!type || type === 'application/octet-stream') && IMG.extensions.test(file.name || ''))) return t('v.imgType');
+  if (!file.size) return t('v.imgCorrupt');
   if (file.size > IMG.maxInputMB * 1024 * 1024) return t('v.imgSize', { n: IMG.maxInputMB });
   return null;
 }

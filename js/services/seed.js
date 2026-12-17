@@ -12,15 +12,15 @@ export async function buildSeed() {
 
   const U = (id, o) => ({ id, status: 'active', verified: true, createdAt: ago(24 * 60), prefs: { notif: {}, privacy: { showPhone: false, anonDefault: false } }, ...demo, ...o });
   const users = [
-    U('u-admin', { role: 'admin', name: 'Pn. Rohana Ismail', email: 'admin@pis.demo', designation: 'Student Affairs Officer (Demo)', phone: '+60 7-000 0100', pass: await pw('u-admin') }),
-    U('u-student', { role: 'student', name: 'Aiman Hakim', studentId: '09DDM25F1001', email: 'student@pis.demo', course: 'Diploma in Digital Media', semester: 3, phone: '+60 12-000 1001', pass: await pw('u-student') }),
-    U('u-student2', { role: 'student', name: 'Nurul Aisyah', studentId: '09DIT25F1022', email: 'aisyah@pis.demo', course: 'Diploma in Information Technology', semester: 3, phone: '+60 12-000 1022', pass: await pw('u-student2') }),
-    U('u-student3', { role: 'student', name: 'Daniel Lee', studentId: '09DBS25F1033', email: 'daniel@pis.demo', course: 'Diploma in Business Studies', semester: 2, phone: '+60 12-000 1033', pass: await pw('u-student3') }),
-    U('u-student4', { role: 'student', name: 'Farah Nabilah', studentId: '09DDM25F1044', email: 'farah@pis.demo', course: 'Diploma in Digital Media', semester: 3, phone: '+60 12-000 1044', pass: await pw('u-student4') }),
-    U('u-seller1', { role: 'seller', name: 'Mira Salleh', email: 'seller@pis.demo', phone: '+60 13-000 2001', verification: 'verified', store: { name: "Mira's Bakes", description: 'Homemade brownies, tarts and cupcakes baked fresh every morning by a PIS student.', category: 'food', contact: '+60 13-000 2001', pickup: 'Hostel Block A lobby', open: true }, pass: await pw('u-seller1') }),
-    U('u-seller2', { role: 'seller', name: 'Hazim Rahman', email: 'tech@pis.demo', phone: '+60 13-000 2002', verification: 'verified', store: { name: 'Tech Corner PIS', description: 'Affordable gadgets and stationery for polytechnic life.', category: 'electronics', contact: '+60 13-000 2002', pickup: 'Library foyer', open: true }, pass: await pw('u-seller2') }),
-    U('u-seller3', { role: 'seller', name: 'Siti Batrisyia', email: 'batik@pis.demo', phone: '+60 13-000 2003', verification: 'pending', verifiedAt: null, submittedAt: ago(5), store: { name: 'Batik Senja', description: 'Hand-drawn batik scarves and accessories.', category: 'fashion', contact: '+60 13-000 2003', pickup: 'Student Centre', open: true }, pass: await pw('u-seller3') }),
-    U('u-seller4', { role: 'seller', name: 'Amirul Hafiz', email: 'kopi@pis.demo', phone: '+60 13-000 2004', verification: 'verified', store: { name: 'Kopi Kawan', description: 'Student-run coffee cart: lattes, cold brew and roti bakar.', category: 'drinks', contact: '+60 13-000 2004', pickup: 'Cafeteria entrance', open: true }, pass: await pw('u-seller4') })
+    U('u-admin', { role: 'admin', name: 'Syah Kedah', email: 'admin@pis.demo', designation: 'Student Affairs Officer (Demo)', phone: '+60 7-000 0100', pass: await pw('u-admin') }),
+    U('u-student', { role: 'student', name: 'Amzar Syafiq', studentId: '09DDM25F1001', email: 'student@pis.demo', course: 'Diploma in Digital Media', semester: 3, phone: '+60 12-000 1001', pass: await pw('u-student') }),
+    U('u-student2', { role: 'student', name: 'Syah Kedah', studentId: '09DIT25F1022', email: 'aisyah@pis.demo', course: 'Diploma in Information Technology', semester: 3, phone: '+60 12-000 1022', pass: await pw('u-student2') }),
+    U('u-student3', { role: 'student', name: 'Syah Kedah', studentId: '09DBS25F1033', email: 'daniel@pis.demo', course: 'Diploma in Business Studies', semester: 2, phone: '+60 12-000 1033', pass: await pw('u-student3') }),
+    U('u-student4', { role: 'student', name: 'Syah Kedah', studentId: '09DDM25F1044', email: 'farah@pis.demo', course: 'Diploma in Digital Media', semester: 3, phone: '+60 12-000 1044', pass: await pw('u-student4') }),
+    U('u-seller1', { role: 'seller', name: 'Syah Kedah', email: 'seller@pis.demo', phone: '+60 13-000 2001', verification: 'verified', store: { name: "Mira's Bakes", description: 'Homemade brownies, tarts and cupcakes baked fresh every morning by a PIS student.', category: 'food', contact: '+60 13-000 2001', pickup: 'Hostel Block A lobby', open: true }, pass: await pw('u-seller1') }),
+    U('u-seller2', { role: 'seller', name: 'Syah Kedah', email: 'tech@pis.demo', phone: '+60 13-000 2002', verification: 'verified', store: { name: 'Tech Corner PIS', description: 'Affordable gadgets and stationery for polytechnic life.', category: 'electronics', contact: '+60 13-000 2002', pickup: 'Library foyer', open: true }, pass: await pw('u-seller2') }),
+    U('u-seller3', { role: 'seller', name: 'Syah Kedah', email: 'batik@pis.demo', phone: '+60 13-000 2003', verification: 'pending', verifiedAt: null, submittedAt: ago(5), store: { name: 'Batik Senja', description: 'Hand-drawn batik scarves and accessories.', category: 'fashion', contact: '+60 13-000 2003', pickup: 'Student Centre', open: true }, pass: await pw('u-seller3') }),
+    U('u-seller4', { role: 'seller', name: 'Syah Kedah', email: 'kopi@pis.demo', phone: '+60 13-000 2004', verification: 'verified', store: { name: 'Kopi Kawan', description: 'Student-run coffee cart: lattes, cold brew and roti bakar.', category: 'drinks', contact: '+60 13-000 2004', pickup: 'Cafeteria entrance', open: true }, pass: await pw('u-seller4') })
   ];
 
   const P = (id, sellerId, name, price, stock, category, emoji, color, desc, extra = {}) => ({ id, sellerId, name, price, stock, category, emoji, color, desc, imageIds: [], available: true, status: 'approved', sold: 0, createdAt: ago(24 * 20), reported: [], ...demo, ...extra });
@@ -46,13 +46,13 @@ export async function buildSeed() {
   const T = (status, h, by, note) => ({ status, at: ago(h), by, note });
   const C = (n, o) => ({ id: `ADU-2026-${String(n).padStart(4, '0')}`, anonymous: false, priority: 'medium', imageId: null, supporters: [], adminPriority: null, ...demo, ...o });
   const complaints = [
-    C(1, { title: 'Broken door lock in Block B toilet', description: 'The cubicle door lock on level 2 cannot be locked. Has been like this for three days.', category: 'toilet', location: 'Block B, Level 2', ownerId: 'u-student', priority: 'medium', status: 'progress', createdAt: ago(72), updatedAt: ago(10), supporters: ['u-student2', 'u-student3', 'u-student4'], timeline: [T('received', 72, 'System', 'Complaint received'), T('review', 60, 'Pn. Rohana Ismail', 'Assigned to maintenance'), T('progress', 10, 'Pn. Rohana Ismail', 'Technician scheduled for tomorrow morning')] }),
-    C(2, { title: 'Treadmill #2 not working', description: 'The treadmill shows an error code and stops after 30 seconds.', category: 'gym', location: 'Gymnasium', ownerId: 'u-student2', priority: 'medium', status: 'review', createdAt: ago(30), updatedAt: ago(22), supporters: ['u-student'], timeline: [T('received', 30, 'System', 'Complaint received'), T('review', 22, 'Pn. Rohana Ismail', 'Vendor has been contacted')] }),
+    C(1, { title: 'Broken door lock in Block B toilet', description: 'The cubicle door lock on level 2 cannot be locked. Has been like this for three days.', category: 'toilet', location: 'Block B, Level 2', ownerId: 'u-student', priority: 'medium', status: 'progress', createdAt: ago(72), updatedAt: ago(10), supporters: ['u-student2', 'u-student3', 'u-student4'], timeline: [T('received', 72, 'System', 'Complaint received'), T('review', 60, 'Syah Kedah', 'Assigned to maintenance'), T('progress', 10, 'Syah Kedah', 'Technician scheduled for tomorrow morning')] }),
+    C(2, { title: 'Treadmill #2 not working', description: 'The treadmill shows an error code and stops after 30 seconds.', category: 'gym', location: 'Gymnasium', ownerId: 'u-student2', priority: 'medium', status: 'review', createdAt: ago(30), updatedAt: ago(22), supporters: ['u-student'], timeline: [T('received', 30, 'System', 'Complaint received'), T('review', 22, 'Syah Kedah', 'Vendor has been contacted')] }),
     C(3, { title: 'Futsal court floor has cracks', description: 'Several cracks near the left goal area are dangerous when playing.', category: 'court', location: 'Futsal Court', ownerId: 'u-student3', priority: 'high', status: 'received', createdAt: ago(6), updatedAt: ago(6), supporters: ['u-student', 'u-student2'], timeline: [T('received', 6, 'System', 'Complaint received')] }),
-    C(4, { title: 'Wi-Fi very slow in library level 1', description: 'Connection drops every few minutes, cannot submit assignments.', category: 'wifi', location: 'Library, Level 1', ownerId: 'u-student4', priority: 'high', status: 'resolved', createdAt: ago(24 * 8), updatedAt: ago(24 * 5), supporters: ['u-student', 'u-student2', 'u-student3'], timeline: [T('received', 24 * 8, 'System', 'Complaint received'), T('review', 24 * 7.5, 'Pn. Rohana Ismail', 'Forwarded to IT Unit'), T('progress', 24 * 6, 'IT Unit', 'Access point replaced'), T('resolved', 24 * 5, 'Pn. Rohana Ismail', 'Speed tested and stable')] }),
-    C(5, { title: 'Aircond leaking in Classroom 3.2', description: 'Water drips onto the front row of seats during lectures.', category: 'classroom', location: 'Block C, Room 3.2', ownerId: 'u-student', priority: 'medium', status: 'resolved', createdAt: ago(24 * 12), updatedAt: ago(24 * 9), supporters: ['u-student4'], timeline: [T('received', 24 * 12, 'System', 'Complaint received'), T('progress', 24 * 10, 'Pn. Rohana Ismail', 'Drain pipe cleared'), T('resolved', 24 * 9, 'Pn. Rohana Ismail', 'No more leaks observed')] }),
-    C(6, { title: 'Corridor lights off near hostel Block A', description: 'Corridor is very dark at night — safety concern.', category: 'electricity', location: 'Hostel Block A corridor', ownerId: 'u-student2', anonymous: true, priority: 'urgent', status: 'progress', createdAt: ago(20), updatedAt: ago(4), supporters: ['u-student', 'u-student3', 'u-student4'], timeline: [T('received', 20, 'System', 'Complaint received'), T('review', 14, 'Pn. Rohana Ismail', 'Marked urgent due to safety'), T('progress', 4, 'Maintenance', 'Bulbs and ballast being replaced')] }),
-    C(7, { title: 'Rubbish not collected at cafeteria', description: 'Bins overflowing since the weekend.', category: 'cleanliness', location: 'Cafeteria', ownerId: 'u-student3', priority: 'medium', status: 'rejected', createdAt: ago(24 * 6), updatedAt: ago(24 * 5.5), supporters: [], timeline: [T('received', 24 * 6, 'System', 'Complaint received'), T('rejected', 24 * 5.5, 'Pn. Rohana Ismail', 'Duplicate of an existing report handled by the cafeteria operator')] }),
+    C(4, { title: 'Wi-Fi very slow in library level 1', description: 'Connection drops every few minutes, cannot submit assignments.', category: 'wifi', location: 'Library, Level 1', ownerId: 'u-student4', priority: 'high', status: 'resolved', createdAt: ago(24 * 8), updatedAt: ago(24 * 5), supporters: ['u-student', 'u-student2', 'u-student3'], timeline: [T('received', 24 * 8, 'System', 'Complaint received'), T('review', 24 * 7.5, 'Syah Kedah', 'Forwarded to IT Unit'), T('progress', 24 * 6, 'IT Unit', 'Access point replaced'), T('resolved', 24 * 5, 'Syah Kedah', 'Speed tested and stable')] }),
+    C(5, { title: 'Aircond leaking in Classroom 3.2', description: 'Water drips onto the front row of seats during lectures.', category: 'classroom', location: 'Block C, Room 3.2', ownerId: 'u-student', priority: 'medium', status: 'resolved', createdAt: ago(24 * 12), updatedAt: ago(24 * 9), supporters: ['u-student4'], timeline: [T('received', 24 * 12, 'System', 'Complaint received'), T('progress', 24 * 10, 'Syah Kedah', 'Drain pipe cleared'), T('resolved', 24 * 9, 'Syah Kedah', 'No more leaks observed')] }),
+    C(6, { title: 'Corridor lights off near hostel Block A', description: 'Corridor is very dark at night — safety concern.', category: 'electricity', location: 'Hostel Block A corridor', ownerId: 'u-student2', anonymous: true, priority: 'urgent', status: 'progress', createdAt: ago(20), updatedAt: ago(4), supporters: ['u-student', 'u-student3', 'u-student4'], timeline: [T('received', 20, 'System', 'Complaint received'), T('review', 14, 'Syah Kedah', 'Marked urgent due to safety'), T('progress', 4, 'Maintenance', 'Bulbs and ballast being replaced')] }),
+    C(7, { title: 'Rubbish not collected at cafeteria', description: 'Bins overflowing since the weekend.', category: 'cleanliness', location: 'Cafeteria', ownerId: 'u-student3', priority: 'medium', status: 'rejected', createdAt: ago(24 * 6), updatedAt: ago(24 * 5.5), supporters: [], timeline: [T('received', 24 * 6, 'System', 'Complaint received'), T('rejected', 24 * 5.5, 'Syah Kedah', 'Duplicate of an existing report handled by the cafeteria operator')] }),
     C(8, { title: 'Water cooler empty at library', description: 'The water dispenser on level 2 has no cups and no cold water.', category: 'library', location: 'Library, Level 2', ownerId: 'u-student4', priority: 'low', status: 'received', createdAt: ago(3), updatedAt: ago(3), supporters: [], timeline: [T('received', 3, 'System', 'Complaint received')] })
   ];
   const comments = [
@@ -91,9 +91,9 @@ export async function buildSeed() {
     N('n-5', 'u-admin', 'complaint', 'n.cmp.new.t', 'n.cmp.new.b', { id: 'ADU-2026-0008', title: 'Water cooler empty at library' }, '/admin/complaints/ADU-2026-0008', 3, false),
     N('n-6', 'u-admin', 'seller', 'n.sel.new.t', 'n.sel.new.b', { store: 'Batik Senja' }, '/admin/sellers', 5, false, 'high'),
     N('n-7', 'u-admin', 'seller', 'n.rep.t', 'n.rep.b', { name: 'Wireless Earbuds Lite' }, '/admin/moderation', 30, false),
-    N('n-8', 'u-seller1', 'order', 'n.ord.new.t', 'n.ord.new.b', { id: 'ORD-2026-0001', name: 'Aiman Hakim', total: 'RM 32.00' }, '/seller/orders', 24 * 6, true),
+    N('n-8', 'u-seller1', 'order', 'n.ord.new.t', 'n.ord.new.b', { id: 'ORD-2026-0001', name: 'Amzar Syafiq', total: 'RM 32.00' }, '/seller/orders', 24 * 6, true),
     N('n-9', 'u-seller1', 'system', 'n.sys.welcome.t', 'n.sys.welcome.b', {}, '/seller/dashboard', 24 * 30, true),
-    N('n-10', 'u-seller2', 'order', 'n.ord.new.t', 'n.ord.new.b', { id: 'ORD-2026-0003', name: 'Aiman Hakim', total: 'RM 48.00' }, '/seller/orders', 0.5, false)
+    N('n-10', 'u-seller2', 'order', 'n.ord.new.t', 'n.ord.new.b', { id: 'ORD-2026-0003', name: 'Amzar Syafiq', total: 'RM 48.00' }, '/seller/orders', 0.5, false)
   ];
 
   const A = (id, title, body, category, priority, d, o = {}) => ({ id, title, body, category, priority, at: dayAt(d, 9, 0), author: 'Student Affairs Office', ...demo, ...o });
@@ -121,18 +121,18 @@ export async function buildSeed() {
   const TT = (id, course, sem, day, start, end, subject, code, lecturer, venue) => ({ id, scope: 'course', course, semester: sem, day, start, end, subject, code, lecturer, venue, ...demo });
   const DM = 'Diploma in Digital Media', IT = 'Diploma in Information Technology';
   const timetables = [
-    TT('tt-1', DM, 3, 1, '08:00', '10:00', 'Motion Design Language', 'DMD3101', 'Pn. Aishah Karim', 'Studio 2'),
-    TT('tt-2', DM, 3, 1, '10:30', '12:30', 'Brand Communication', 'DMD3102', 'En. Faizal Noor', 'Room C2.4'),
-    TT('tt-3', DM, 3, 2, '09:00', '11:00', 'Communication Illustration', 'DMD3103', 'Cik Hanis Yusof', 'Design Lab'),
-    TT('tt-4', DM, 3, 2, '14:00', '16:00', 'Culture & Identity in Communication', 'DMD3104', 'Dr. Rahim Osman', 'Room C3.1'),
-    TT('tt-5', DM, 3, 3, '08:00', '11:00', 'Video Production Practical', 'DMD3105', 'En. Zulkifli Ahmad', 'Media Studio'),
-    TT('tt-6', DM, 3, 4, '10:00', '12:00', 'User Interface Design', 'DMD3106', 'Pn. Aishah Karim', 'Computer Lab 2'),
-    TT('tt-7', DM, 3, 4, '14:00', '16:00', 'Entrepreneurship', 'DMD3107', 'En. Faizal Noor', 'Room C2.2'),
-    TT('tt-8', DM, 3, 5, '08:30', '10:30', 'Studio Critique', 'DMD3108', 'Cik Hanis Yusof', 'Studio 1'),
-    TT('tt-9', IT, 3, 1, '09:00', '11:00', 'Database Systems', 'DIT3101', 'En. Nazri Daud', 'Computer Lab 1'),
-    TT('tt-10', IT, 3, 2, '10:00', '12:00', 'Web Application Development', 'DIT3102', 'Pn. Salmah Jamil', 'Computer Lab 3'),
-    TT('tt-11', IT, 3, 3, '14:00', '16:00', 'Networking Essentials', 'DIT3103', 'En. Kamal Idris', 'Network Lab'),
-    TT('tt-12', IT, 3, 5, '09:00', '11:00', 'Software Engineering', 'DIT3104', 'Dr. Lina Hashim', 'Room B1.3')
+    TT('tt-1', DM, 3, 1, '08:00', '10:00', 'Motion Design Language', 'DMD3101', 'Nobita', 'Studio 2'),
+    TT('tt-2', DM, 3, 1, '10:30', '12:30', 'Brand Communication', 'DMD3102', 'Nobita', 'Room C2.4'),
+    TT('tt-3', DM, 3, 2, '09:00', '11:00', 'Communication Illustration', 'DMD3103', 'Nobita', 'Design Lab'),
+    TT('tt-4', DM, 3, 2, '14:00', '16:00', 'Culture & Identity in Communication', 'DMD3104', 'Nobita', 'Room C3.1'),
+    TT('tt-5', DM, 3, 3, '08:00', '11:00', 'Video Production Practical', 'DMD3105', 'Nobita', 'Media Studio'),
+    TT('tt-6', DM, 3, 4, '10:00', '12:00', 'User Interface Design', 'DMD3106', 'Nobita', 'Computer Lab 2'),
+    TT('tt-7', DM, 3, 4, '14:00', '16:00', 'Entrepreneurship', 'DMD3107', 'Nobita', 'Room C2.2'),
+    TT('tt-8', DM, 3, 5, '08:30', '10:30', 'Studio Critique', 'DMD3108', 'Nobita', 'Studio 1'),
+    TT('tt-9', IT, 3, 1, '09:00', '11:00', 'Database Systems', 'DIT3101', 'Nobita', 'Computer Lab 1'),
+    TT('tt-10', IT, 3, 2, '10:00', '12:00', 'Web Application Development', 'DIT3102', 'Nobita', 'Computer Lab 3'),
+    TT('tt-11', IT, 3, 3, '14:00', '16:00', 'Networking Essentials', 'DIT3103', 'Nobita', 'Network Lab'),
+    TT('tt-12', IT, 3, 5, '09:00', '11:00', 'Software Engineering', 'DIT3104', 'Nobita', 'Room B1.3')
   ];
 
   const X = (id, course, sem, code, subject, d, hh, dur, venue) => ({ id, course, semester: sem, code, subject, start: dayAt(d, hh, 0), durationMin: dur, venue, ...demo });
@@ -200,10 +200,10 @@ export async function buildSeed() {
   const reads = [{ id: 'u-student:an-2', userId: 'u-student', refId: 'an-2', ...demo }, { id: 'u-student:an-5', userId: 'u-student', refId: 'an-5', ...demo }];
   const bookmarks = [{ id: 'u-student:announcement:an-1', userId: 'u-student', type: 'announcement', refId: 'an-1', ...demo }];
   const logs = [
-    { id: 'lg-1', at: ago(24 * 5), userId: 'u-admin', userName: 'Pn. Rohana Ismail', role: 'admin', action: 'complaint.status', targetType: 'complaint', targetId: 'ADU-2026-0004', details: 'Status → resolved', audit: true, ...demo },
-    { id: 'lg-2', at: ago(24 * 6), userId: 'u-admin', userName: 'Pn. Rohana Ismail', role: 'admin', action: 'seller.verify', targetType: 'user', targetId: 'u-seller4', details: 'Seller verified: Kopi Kawan', audit: true, ...demo },
-    { id: 'lg-3', at: ago(10), userId: 'u-admin', userName: 'Pn. Rohana Ismail', role: 'admin', action: 'complaint.status', targetType: 'complaint', targetId: 'ADU-2026-0001', details: 'Status → progress', audit: true, ...demo },
-    { id: 'lg-4', at: ago(2), userId: 'u-student', userName: 'Aiman Hakim', role: 'student', action: 'auth.login', targetType: 'user', targetId: 'u-student', details: 'Signed in', audit: false, ...demo }
+    { id: 'lg-1', at: ago(24 * 5), userId: 'u-admin', userName: 'Syah Kedah', role: 'admin', action: 'complaint.status', targetType: 'complaint', targetId: 'ADU-2026-0004', details: 'Status → resolved', audit: true, ...demo },
+    { id: 'lg-2', at: ago(24 * 6), userId: 'u-admin', userName: 'Syah Kedah', role: 'admin', action: 'seller.verify', targetType: 'user', targetId: 'u-seller4', details: 'Seller verified: Kopi Kawan', audit: true, ...demo },
+    { id: 'lg-3', at: ago(10), userId: 'u-admin', userName: 'Syah Kedah', role: 'admin', action: 'complaint.status', targetType: 'complaint', targetId: 'ADU-2026-0001', details: 'Status → progress', audit: true, ...demo },
+    { id: 'lg-4', at: ago(2), userId: 'u-student', userName: 'Amzar Syafiq', role: 'student', action: 'auth.login', targetType: 'user', targetId: 'u-student', details: 'Signed in', audit: false, ...demo }
   ];
   return { users, products, complaints, comments, orders, notifications, reviews, announcements, events, eventRegs, timetables, exams, calendar, facilities, contacts, news, vouchers, favourites, reads, bookmarks, logs };
 }

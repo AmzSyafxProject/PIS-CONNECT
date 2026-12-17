@@ -1,0 +1,26 @@
+name: Frontend checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+jobs:
+  responsive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: node tools/check-i18n.mjs
+      - run: find js -type f -name '*.js' -exec node --check {} \;
+      - run: pip install playwright
+      - run: python -m playwright install --with-deps chromium
+      - name: Test responsive screens, contrast and photos
+        run: |
+          python -m http.server 8765 > /tmp/pis-server.log 2>&1 &
+          python tests/responsive.py

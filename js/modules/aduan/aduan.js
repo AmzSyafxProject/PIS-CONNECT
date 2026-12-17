@@ -35,7 +35,7 @@ async function list(user, mine) {
   return html`${pageHeader({ title: t('nav.aduan'), sub: t(mine ? 'aduan.mineSub' : 'aduan.feedSub'), actions: html`<a class="btn btn-aduan" href=${href('student', 'aduan', 'new')}>${icon('plus', 'sm')} ${t('aduan.new')}</a>` })}${tabBar(mine ? 'mine' : 'feed', myCount)}
     <div class="toolbar">${searchBox(ns, 'q', s.q, t('aduan.search'))}${selectBox(ns, 'cat', s.cat, [{ value: 'all', label: t('common.allCats') }, ...COMPLAINT_CATS.map((c) => ({ value: c, label: t('cat.' + c) }))])}</div>
     <div class="toolbar">${chips([{ value: 'all', label: t('common.all') }, ...COMPLAINT_STATUS.map((x) => ({ value: x, label: t('st.' + x) }))], s.st, 'vset', raw(chipAttrs(ns, 'st')))}</div>
-    ${rows.length ? html`<div class="grid-2 stagger" style="grid-template-columns:repeat(auto-fill,minmax(360px,1fr))">${rows.map((c) => card(c, { user, uMap, comments }))}</div>` : emptyState({ icon: 'flag', title: t(mine ? 'aduan.noneMine' : 'empty.title'), body: t(mine ? 'aduan.noneMineBody' : 'empty.body'), action: mine ? html`<a class="btn btn-aduan" href=${href('student', 'aduan', 'new')}>${t('aduan.new')}</a>` : '' })}`;
+    ${rows.length ? html`<div class="grid-2 complaint-grid stagger">${rows.map((c) => card(c, { user, uMap, comments }))}</div>` : emptyState({ icon: 'flag', title: t(mine ? 'aduan.noneMine' : 'empty.title'), body: t(mine ? 'aduan.noneMineBody' : 'empty.body'), action: mine ? html`<a class="btn btn-aduan" href=${href('student', 'aduan', 'new')}>${t('aduan.new')}</a>` : '' })}`;
 }
 
 async function newForm(user) {

@@ -63,7 +63,40 @@ export async function bumpCounter(kind) {
 }
 export const nextNumber = (kind) => atomic(() => bumpCounter(kind));
 
-const MIGRATIONS = []; // future schema migrations: [{ to: 2, run: async () => {} }]
+const LEGACY_DEMO_NAMES = {
+  "Aiman Hakim": "Amzar Syafiq",
+  "Pn. Rohana Ismail": "Syah Kedah",
+  "Nurul Aisyah": "Syah Kedah",
+  "Daniel Lee": "Syah Kedah",
+  "Farah Nabilah": "Syah Kedah",
+  "Mira Salleh": "Syah Kedah",
+  "Hazim Rahman": "Syah Kedah",
+  "Siti Batrisyia": "Syah Kedah",
+  "Amirul Hafiz": "Syah Kedah"
+};
+const LEGACY_LECTURERS = new Set(["Pn. Aishah Karim","En. Faizal Noor","Cik Hanis Yusof","Dr. Rahim Osman","En. Zulkifli Ahmad","En. Nazri Daud","Pn. Salmah Jamil","En. Kamal Idris","Dr. Lina Hashim"]);
+const renamed = (name) => Object.hasOwn(LEGACY_DEMO_NAMES, name) ? LEGACY_DEMO_NAMES[name] : name;
+const MIGRATIONS = [{ to: 2, run: async () => {
+  // Only known sample records and original names are renamed. Never reset browser data.
+  for (const u of await db.all('users')) {
+    if (u.demo && u.name !== renamed(u.name)) await db.put('users', { ...u, name: renamed(u.name) });
+  }
+  for (const slot of await db.all('timetables')) {
+    if (slot.demo && slot.scope === 'course' && LEGACY_LECTURERS.has(slot.lecturer)) await db.put('timetables', { ...slot, lecturer: 'Nobita' });
+  }
+  for (const n of await db.all('notifications')) {
+    if (n.demo && n.params?.name && n.params.name !== renamed(n.params.name)) await db.put('notifications', { ...n, params: { ...n.params, name: renamed(n.params.name) } });
+  }
+  for (const c of await db.all('complaints')) {
+    if (c.demo && c.timeline?.some(e => e.by !== renamed(e.by))) await db.put('complaints', { ...c, timeline: c.timeline.map(e => ({ ...e, by: renamed(e.by) })) });
+  }
+  for (const l of await db.all('logs')) {
+    if (l.demo && l.userName !== renamed(l.userName)) await db.put('logs', { ...l, userName: renamed(l.userName) });
+  }
+  for (const o of await db.all('orders')) {
+    if (o.demo && o.studentName && o.studentName !== renamed(o.studentName)) await db.put('orders', { ...o, studentName: renamed(o.studentName) });
+  }
+}}];
 
 export async function init() {
   await open();

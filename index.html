@@ -18,11 +18,13 @@
   <link rel="stylesheet" href="./css/layouts.css">
   <link rel="stylesheet" href="./css/animations.css">
   <link rel="stylesheet" href="./css/responsive.css">
+  <link rel="stylesheet" href="./css/polish.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <div id="app" aria-live="polite">
-    <div class="splash" id="splash">
+    <div class="splash" id="splash" role="status" aria-label="Loading PIS Connect">
+      <div class="splash-orbits" aria-hidden="true"><i></i><i></i><i></i></div>
       <svg class="logo-mark splash-mark" width="96" height="96" viewBox="0 0 64 64" aria-hidden="true">
         <path d="M53.91 30.08A22 22 0 1 1 44.62 13.98" fill="none" stroke="#8B93FF" stroke-width="3.5" stroke-linecap="round" opacity=".7"/>
         <g class="orbit"><circle cx="32" cy="10" r="5.5" fill="#0EA5E9"/><circle cx="51.05" cy="43" r="5.5" fill="#F97316"/><circle cx="12.95" cy="43" r="5.5" fill="#10B981"/></g>
@@ -30,6 +32,7 @@
       </svg>
       <div class="splash-name">PIS Connect</div>
       <div class="splash-tag">Your Campus, Connected.</div>
+      <div class="splash-progress" aria-hidden="true"><span></span></div>
     </div>
   </div>
   <div id="toasts" class="toasts" role="status" aria-live="polite"></div>

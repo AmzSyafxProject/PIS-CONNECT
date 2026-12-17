@@ -36,6 +36,12 @@ import './modules/profile/profile.js';
 
 const app = document.getElementById('app');
 let token = 0, lastRoute = '', booted = false;
+function finishSplash() {
+  const splash = document.getElementById('splash');
+  if (!splash || splash.classList.contains('hide')) return;
+  splash.classList.add('hide');
+  setTimeout(() => splash.remove(), reducedMotion() ? 30 : 500);
+}
 
 // ---------- theme ----------
 const applyTheme = (th) => { document.documentElement.dataset.theme = th; document.querySelector('meta[name=theme-color]')?.setAttribute('content', th === 'dark' ? '#0A1022' : '#0B1533'); };
@@ -57,7 +63,11 @@ async function renderApp() {
   if (!r.role) return go(user ? homeOf(user.role) : 'auth/login');
   if (r.role === 'auth') {
     if (user) return go(homeOf(user.role));
-    mount(app, authPage(r)); lastRoute = 'auth'; hydrateImages(app); return;
+    const nextAuth = r.raw;
+    const changed = lastRoute !== nextAuth;
+    mount(app, authPage(r));
+    if (changed && !reducedMotion()) app.querySelector('.auth-card')?.classList.add('auth-enter');
+    lastRoute = nextAuth; hydrateImages(app); finishSplash(); return;
   }
   if (!user) { state.pendingRoute = location.hash; return go('auth/login'); }
   const focus = document.activeElement; const fid = focus?.id; const sel = focus && 'selectionStart' in focus ? [focus.selectionStart, focus.selectionEnd] : null;
@@ -82,9 +92,9 @@ async function renderApp() {
   const c = document.getElementById('main'); if (!sameRoute && !reducedMotion()) c.classList.add('page-enter');
   document.title = `${document.querySelector('.topbar .title')?.textContent || 'PIS Connect'} · PIS Connect`;
   lastRoute = r.raw;
-  if (sameRoute) window.scrollTo(0, scroll); else window.scrollTo(0, 0);
+  if (sameRoute) window.scrollTo({ top: scroll, behavior: 'instant' }); else window.scrollTo({ top: 0, behavior: 'instant' });
   if (fid) { const el = document.getElementById(fid); if (el) { el.focus({ preventScroll: true }); if (sel && el.setSelectionRange) try { el.setSelectionRange(...sel); } catch { /* not supported */ } } }
-  hydrateImages(app); animateNumbers(app);
+  hydrateImages(app); animateNumbers(app); finishSplash();
 }
 hooks.render = renderApp;
 
@@ -121,10 +131,12 @@ onChange({
     const box = inp.closest('form')?.querySelector(`[data-preview="${inp.name}"]`) || inp.closest('.field, div')?.nextElementSibling;
     const err = inp.closest('form')?.querySelector(`[data-err="${inp.name}"]`);
     if (err) err.textContent = ''; if (box) box.innerHTML = '';
+    const max = Number(inp.dataset.maxFiles);
+    if (max && inp.files.length > max) { toast(t('v.imgCount', { n: max }), 'error'); inp.value = ''; return; }
     for (const f of inp.files) {
       const e = validateImage(f);
       if (e) { if (err) err.textContent = e; else toast(e, 'error'); inp.value = ''; if (box) box.innerHTML = ''; return; }
-      if (box) { const th = document.createElement('div'); th.className = 'thumb'; const im = document.createElement('img'); im.alt = f.name; im.src = URL.createObjectURL(f); th.appendChild(im); box.appendChild(th); }
+      if (box) { const th = document.createElement('div'); th.className = 'thumb'; const im = document.createElement('img'); im.alt = f.name; const url = URL.createObjectURL(f); im.addEventListener('load', () => URL.revokeObjectURL(url), { once: true }); im.addEventListener('error', () => URL.revokeObjectURL(url), { once: true }); im.src = url; th.appendChild(im); box.appendChild(th); }
     }
   }
 });
@@ -189,7 +201,7 @@ window.addEventListener('unhandledrejection', (e) => { console.error(e.reason); 
 async function boot() {
   initTooltips();
   const splash = document.getElementById('splash'); if (splash) document.body.appendChild(splash);
-  const min = new Promise((r) => setTimeout(r, reducedMotion() ? 150 : 900));
+  const min = new Promise((r) => setTimeout(r, reducedMotion() ? 0 : 675));
   try {
     await DB.init(); await Auth.restoreSession();
     if (!state.settings) setState({ settings: await DB.getSettings() });
@@ -200,6 +212,6 @@ async function boot() {
   }
   await min; mount(app, loader());
   start(renderApp); booted = true;
-  splash?.classList.add('hide'); setTimeout(() => splash?.remove(), 700);
+  // The first completed route render dismisses the splash; no blank-screen transition.
 }
 boot();

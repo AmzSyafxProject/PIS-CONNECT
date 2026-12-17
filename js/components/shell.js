@@ -68,7 +68,7 @@ export function renderShell({ user, route, content, unread = 0, cart = 0, badges
     const act = isActive(role, n, route); const b = n.badge && badges[n.badge];
     return html`<a class="${cls} ${act ? 'active' : ''}" href=${navHref(role, n)} data-m=${n.m || ''} ${act ? raw('aria-current="page"') : ''}>${icon(n.icon)}<span>${t(n.label)}</span>${b ? html`<em class="n">${b}</em>` : ''}</a>`;
   };
-  const bottom = nav.filter((n) => n.bottom).slice(0, role === 'student' ? 4 : 4);
+  const bottom = nav.filter((n) => n.bottom).slice(0, 4);
   const quick = role === 'student' ? html`<div class="nav-label">${t('nav.quick')}</div>
     <a class="nav-link ${route.page === 'campus' && route.args[0] === 'timetable' ? 'active' : ''}" href=${href('student', 'campus', 'timetable')}>${icon('clock')}<span>${t('campus.timetable')}</span></a>
     <a class="nav-link" href=${href('student', 'campus', 'events')}>${icon('calendar')}<span>${t('campus.events')}</span></a>
@@ -84,8 +84,8 @@ export function renderShell({ user, route, content, unread = 0, cart = 0, badges
     <div class="main-col">
       <div class="demo-bar"><b>${t('demo.badge')}</b><span>${t('demo.bar')}</span></div>
       <header class="topbar">
-        <span class="logo-only">${logoMark(30)}</span>
-        <div class="title">${title}</div>
+        <a class="logo-only" href=${'#/' + homeOf(role)} aria-label=${APP.name}>${logoMark(30)}</a>
+        <div class="title" title=${title}>${title}</div>
         ${role === 'student' ? html`<form class="search tsearch" data-form="topSearch" role="search">${icon('search', 'sm')}<input class="input" name="q" type="search" placeholder=${t('search.campusWide')} aria-label=${t('search.campusWide')}></form>` : ''}
         <button class="btn-icon hide-m" data-act="setLang" data-v=${getLang() === 'en' ? 'ms' : 'en'} aria-label=${t('lang.switch')} title=${t('lang.switch')}><b style="font-size:.78rem">${getLang() === 'en' ? 'BM' : 'EN'}</b></button>
         <button class="btn-icon hide-m" data-act="toggleTheme" aria-label=${t('theme.toggle')}>${icon(document.documentElement.dataset.theme === 'dark' ? 'sun' : 'moon')}</button>

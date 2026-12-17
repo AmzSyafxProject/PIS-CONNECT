@@ -213,17 +213,23 @@ export async function toggleFavourite(user, pid) {
 export async function saveProduct(seller, data, files = [], existingId = null) {
   if (!PRODUCT_CATS.includes(data.category)) throw fail('v.required');
   const price = Number(data.price), stock = parseInt(data.stock, 10);
-  const newIds = []; for (const f of files) if (f && f.size) newIds.push(await saveImage(f));
-  let p;
-  if (existingId) {
-    p = await db.get('products', existingId); if (!p || p.sellerId !== seller.id) throw fail('err.denied');
-    const keep = (data.keepImages || []).filter((id) => p.imageIds.includes(id));
-    for (const id of p.imageIds.filter((x) => !keep.includes(x))) await deleteImage(id);
-    p.imageIds = [...keep, ...newIds].slice(0, 4);
-  } else p = { id: uid('p'), sellerId: seller.id, sold: 0, reported: [], status: 'pending', createdAt: Date.now(), imageIds: newIds.slice(0, 4) };
-  Object.assign(p, { name: data.name.trim(), desc: data.desc.trim(), price, stock, category: data.category, available: !!data.available, emoji: data.emoji || p.emoji || '' });
-  if (p.promo && p.promo.price >= price) p.promo = null;
-  await db.put('products', p);
+  let p = existingId ? await db.get('products', existingId) : null;
+  if (existingId && (!p || p.sellerId !== seller.id)) throw fail('err.denied');
+  const previous = p?.imageIds || [];
+  const keep = [...new Set(data.keepImages || [])].filter((id) => previous.includes(id));
+  if (keep.length + files.length > 4) throw fail('v.imgCount', { n: 4 });
+  const newIds = [];
+  try {
+    for (const file of files) if (file && file.size) newIds.push(await saveImage(file));
+    p ||= { id: uid('p'), sellerId: seller.id, sold: 0, reported: [], status: 'pending', createdAt: Date.now() };
+    Object.assign(p, { imageIds: [...keep, ...newIds], name: data.name.trim(), desc: data.desc.trim(), price, stock, category: data.category, available: !!data.available, emoji: data.emoji || p.emoji || '' });
+    if (p.promo && p.promo.price >= price) p.promo = null;
+    await db.put('products', p);
+  } catch (e) {
+    // A corrupt/unsupported photo must not leave partial uploads or delete existing product photos.
+    await Promise.all(newIds.map(deleteImage)); throw e;
+  }
+  await Promise.all(previous.filter((id) => !keep.includes(id)).map(deleteImage));
   await logActivity({ action: existingId ? 'product.update' : 'product.create', targetType: 'product', targetId: p.id, details: p.name });
   if (!existingId) await notifyRole('admin', { type: 'seller', titleKey: 'n.prod.new.t', bodyKey: 'n.prod.new.b', params: { name: p.name, store: seller.store?.name || seller.name }, link: '/admin/moderation' });
   return p;
